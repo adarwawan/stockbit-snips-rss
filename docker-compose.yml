@@ -1,0 +1,58 @@
+services:
+  stockbit-snips-rss:
+    build: .
+    container_name: stockbit-snips-rss
+    restart: unless-stopped
+    environment:
+      TZ: "${TZ:-Asia/Jakarta}"
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${PORT:-7862}:8080"
+    volumes:
+      - ./data:/data
+    command:
+      - --serve
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8080"
+      - --cache-seconds
+      - "${CACHE_SECONDS:-900}"
+      - --collections
+      - "${COLLECTIONS:-snips-terbaru,stockbit-research,unboxing,unboxing-ipo,ai-reports-stockbit}"
+      - --tickers
+      - "${TICKERS:-}"
+      - --tags
+      - "${TAGS:-}"
+      - --limit
+      - "${LIMIT:-20}"
+      - --scan-limit
+      - "${SCAN_LIMIT:-40}"
+      - --static-output
+      - "${STATIC_OUTPUT:-/data/feed.xml}"
+      - --schedule-daily
+      - "${STATIC_SCHEDULE:-17:00}"
+      - --feed-url
+      - "${FEED_URL:-http://127.0.0.1:${PORT:-7862}/feed.xml}"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: stockbit-snips-caddy
+    profiles: ["public"]
+    restart: unless-stopped
+    depends_on:
+      stockbit-snips-rss:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:-localhost}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

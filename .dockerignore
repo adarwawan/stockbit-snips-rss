@@ -1,0 +1,13 @@
+.git
+.github
+tests
+deploy
+__pycache__
+*.py[cod]
+*.xml
+*.log
+.env
+.DS_Store
+README.md
+LICENSE
+data

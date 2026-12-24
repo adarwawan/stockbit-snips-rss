@@ -1,0 +1,3 @@
+# Refresh a ticker-filtered Stockbit Snips feed every 30 minutes.
+# Replace YOUR-DOMAIN and the random filename suffix to keep your watchlist private.
+*/30 * * * * /usr/bin/python3 /opt/stockbit-snips-rss/generate_rss.py --collections snips-terbaru,stockbit-research,unboxing,unboxing-ipo,ai-reports-stockbit --tickers BBRI,BBCA,BMRI --scan-limit 40 --feed-url https://YOUR-DOMAIN/feeds/portfolio-change-me.xml --output /var/www/feeds/portfolio-change-me.xml >> /var/log/stockbit-snips-rss.log 2>&1

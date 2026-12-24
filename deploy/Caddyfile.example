@@ -1,0 +1,8 @@
+# Replace YOUR-DOMAIN with your VPS domain (Caddy provisions HTTPS automatically).
+YOUR-DOMAIN {
+    handle /feeds/* {
+        root * /var/www
+        header Content-Type "application/rss+xml; charset=utf-8"
+        file_server
+    }
+}

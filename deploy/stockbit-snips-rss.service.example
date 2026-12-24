@@ -1,0 +1,14 @@
+[Unit]
+Description=Stockbit Snips RSS Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+ExecStart=/usr/bin/python3 /opt/stockbit-snips-rss/generate_rss.py --serve --host 127.0.0.1 --port 8080 --cache-seconds 900 --collections snips-terbaru,stockbit-research,unboxing,unboxing-ipo,ai-reports-stockbit
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
